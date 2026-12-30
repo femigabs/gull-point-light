@@ -12,8 +12,10 @@
     <meta name="description" content="A detective mystery in your browser. Your own ChatGPT, Claude or Gemini narrates it and plays every character, and the game's rules keep it honest." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M13 6h6l2 22H11z' fill='%23f2c14e'/><path d='M6 6l7 3M26 6l-7 3' stroke='%23f2c14e' stroke-width='2'/></svg>" />
     <link rel="stylesheet" href="styles.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" data-site-key="tpk_F5VPJwoE5h7akZ-0qYkhjQ7W" defer></script>
+    <!-- The game runs first: AI Connect reads the chat's key from its instructions once, as the chat starts, so the
+         instructions, with the case number, must be on the element before the elements script defines it. -->
     <script type="module" src="src/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" data-site-key="tpk_F5VPJwoE5h7akZ-0qYkhjQ7W" defer></script>
   </head>
   <body>
     <header>
