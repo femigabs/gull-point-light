@@ -37,7 +37,7 @@ Played start to finish with Claude (claude-sonnet-5-6) through AI Wallet: the na
 Open the [game](https://femigabs.github.io/gull-point-light/) and connect an AI from the chat:
 
 - With [AI Wallet](https://chromewebstore.google.com/detail/ai-wallet/gkmgamdkmlidbjfmheeghkcjdofdafge) for Chrome, Edge, Brave or Opera, also on [Firefox](https://addons.mozilla.org/en-US/firefox/addon/ai-wallet/), the story runs on the ChatGPT, Claude, Gemini or other account you connected.
-- Without it, sign in from the chat, such as with OpenRouter.
+- Without it, start on TensorPass's free answers, 5 a week, which cover the first few moves of a case of about 15. Then connect an account, or sign in from the chat, such as with OpenRouter, to finish.
 
 ## Run it locally
 
