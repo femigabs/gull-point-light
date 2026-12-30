@@ -17,7 +17,20 @@ export const CLUES = {
   sleeping_draught: 'Agnes’s teacup smells of laudanum. Someone drugged her tea, and Agnes says Mr Marsh brought it.',
   boot_match: 'The hobnails on Lionel Marsh’s boots match the prints on the lighthouse stairs.',
   cove_lantern: 'A signal lantern scratched “L.M.” sits beside crates of untaxed brandy at the cove.',
-  tomas_alibi: 'Tomas left his watch from half past one to ten past two to meet Clara in the village. He was not in the lamp room.',
+  tomas_alibi: 'Tomas says he left his watch from half past one to ten past two to meet Clara in the village, and never touched the valve.',
+  alibi_confirmed: 'Clara’s mother caught Tomas at her door in the village at a quarter to two, while the lamp was dark.',
+};
+
+// Other words a player may use for a thing to inspect.
+export const ALIASES = {
+  wren: ['wreck', 'boat', 'ship'],
+  boots: ['boot', 'hobnails'],
+  case: ['travelling case', 'suitcase', 'ledgers', 'ledger', 'tide table', 'shirt', 'bed'],
+  stairs: ['stair', 'staircase', 'prints', 'sand', 'steps'],
+  drums: ['oil drums', 'oil', 'drum'],
+  lamp: ['valve', 'fuel valve', 'light'],
+  lens: ['glass'],
+  crates: ['crate', 'brandy', 'tarpaulin'],
 };
 
 export const PLACES = {
@@ -115,6 +128,10 @@ export const PEOPLE = {
       tomas: { words: ['tomas', 'assistant', 'reyes'], lines: [
         { text: 'Tomas is a good lad, but his head has been in the village since the summer fair. There is a girl, Clara.' },
       ] },
+      clara: { words: ['clara', 'village', 'alibi', 'girl', 'mother'], lines: [
+        { text: 'Clara Bryce, the baker’s girl down in the village. She doesn’t come out to the point.' },
+        { needs: 'tomas_alibi', gives: { clue: 'alibi_confirmed' }, text: 'Off meeting Clara, was he? Then that’s what her mother meant. She came up the path at first light, cross as a gull: she caught Tomas at her door at a quarter to two, soaked through. So the lad was in the village when the light went out.' },
+      ] },
       marsh: { words: ['marsh', 'lionel', 'clerk', 'guest', 'visitor'], lines: [
         { text: 'Lionel Marsh, a clerk from the harbour office. He came two days ago to count our stores. He asks a good deal about the tides for a man who counts oil drums.' },
       ] },
@@ -137,7 +154,7 @@ export const PEOPLE = {
     topics: {
       night: { words: ['night', 'watch', 'storm', 'where', 'alibi', 'gallery', 'happened', 'clara', 'village'], lines: [
         { text: 'I was up on the gallery all night, I swear it. I don’t know how the lamp went out.' },
-        { needs: 'logbook_torn', gives: { clue: 'tomas_alibi' }, text: 'You found the logbook. All right. I left at half past one to meet Clara in the village, and I was back by ten past two. The lamp was dark when I got back. I lit it and tore out the page, because I’d have lost my post. I never touched the valve. Ask Clara.' },
+        { needs: 'logbook_torn', gives: { clue: 'tomas_alibi' }, text: 'You found the logbook. All right. I left at half past one to meet Clara in the village, and I was back by ten past two. The lamp was dark when I got back. I lit it and tore out the page, because I’d have lost my post. I never touched the valve. Clara’s mother caught me at her door. Agnes will have heard by now.' },
       ] },
       lamp: { words: ['lamp', 'light', 'dark', 'valve', 'lens', 'out'], lines: [
         { text: 'When I checked it, it was dark, and I lit it again. That’s all.' },

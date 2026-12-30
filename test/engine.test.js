@@ -72,13 +72,33 @@ test('the boots match the prints only once the prints were seen', () => {
   assert.equal(seen.last.new_clue, CLUES.boot_match);
 });
 
-test('Tomas confesses his alibi only when shown the torn logbook, and the alibi clears him', () => {
+test('Tomas confesses his alibi only when shown the torn logbook, and Agnes confirms it', () => {
   const lying = play([[go, { direction: 'up' }], [talk, { person: 'Tomas', topic: 'where were you last night' }]]);
   assert.equal(lying.last.says.length, 1);
-  const { state, last } = play([[go, { direction: 'up' }], [go, { direction: 'up' }], [inspect, { thing: 'logbook' }],
-    [go, { direction: 'down' }], [talk, { person: 'Tomas', topic: 'last night' }], [accuse, { suspect: 'Tomas' }]]);
-  assert.ok(state.clues.includes('tomas_alibi'));
-  assert.match(last.text, /alibi/);
+  const confessed = [[go, { direction: 'up' }], [go, { direction: 'up' }], [inspect, { thing: 'logbook' }],
+    [go, { direction: 'down' }], [talk, { person: 'Tomas', topic: 'last night' }]];
+  const unconfirmed = play([...confessed, [accuse, { suspect: 'Tomas' }]]);
+  assert.ok(unconfirmed.state.clues.includes('tomas_alibi'));
+  assert.doesNotMatch(unconfirmed.last.text, /alibi/);
+  const { state, last } = play([...confessed, [go, { direction: 'down' }], [go, { direction: 'north' }],
+    [talk, { person: 'Agnes', topic: 'Clara' }], [accuse, { suspect: 'Tomas' }]]);
+  assert.ok(state.clues.includes('alibi_confirmed'));
+  assert.match(last.text, /alibi you confirmed/);
+});
+
+test('Agnes knows of Clara before the confession, but confirms nothing', () => {
+  const { state, last } = play([[go, { direction: 'north' }], [talk, { person: 'Agnes', topic: 'who is Clara?' }]]);
+  assert.equal(last.says.length, 1);
+  assert.equal(state.clues.includes('alibi_confirmed'), false);
+});
+
+test('a thing answers to the other words a player uses for it', () => {
+  const room = [[go, { direction: 'north' }], [go, { direction: 'west' }]];
+  assert.match(play([...room, [inspect, { thing: 'the ledgers' }]]).last.text, /tide table/);
+  assert.match(play([...room, [inspect, { thing: 'tide table' }]]).last.text, /Ledgers/);
+  assert.match(play([[inspect, { thing: 'the wreck' }]]).last.text, /mast/);
+  const prints = play([[go, { direction: 'up' }], [inspect, { thing: 'prints' }]]);
+  assert.ok(prints.state.clues.includes('boot_prints'));
 });
 
 test('a person talks only where they are, and a topic matches whole words', () => {

@@ -28,6 +28,10 @@ The solution is in no prompt and no tool description, so the model doesn't know 
 
 The state lives in the tab's `sessionStorage`, where AI Connect keeps the conversation, so a reload carries on the same case. **New case** starts over with a fresh conversation, because AI Connect keeps one conversation per set of instructions, and those instructions carry the case number.
 
+## Tested with a real model
+
+Played start to finish with Claude (claude-sonnet-5-6) through AI Wallet: the narrator voiced only the lines the tools returned, found every clue through them, and closed the case on a correct accusation. That run showed four things to fix, now fixed: a character the player couldn't reach, a narrator that drew the conclusion for the player, one that stepped out of the story to explain the game, and one that acted ahead of the player.
+
 ## Play
 
 Open the [game](https://femigabs.github.io/gull-point-light/) and connect an AI from the chat:

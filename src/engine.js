@@ -2,7 +2,7 @@
 // state, and returns what the player learns. Everything the narrator says comes from these results, so the game
 // cannot be talked into a clue, a key or an ending the player has not earned.
 
-import { CLUES, CULPRIT, DISCOVERIES, ITEMS, LINKS, LINKS_NEEDED, PEOPLE, PLACES, SABOTAGE, START } from './world.js';
+import { ALIASES, CLUES, CULPRIT, DISCOVERIES, ITEMS, LINKS, LINKS_NEEDED, PEOPLE, PLACES, SABOTAGE, START } from './world.js';
 
 export function newGame(caseId = 1) {
   return { caseId, place: START, visited: [START], inventory: [], taken: [], clues: [], met: [], accusations: 0,
@@ -82,7 +82,7 @@ export function inspect(state, { thing }) {
   const place = PLACES[state.place];
   const reachable = [...itemsHere(state), ...state.inventory];
   const item = reachable.find((id) => answersTo(id, ITEMS[id].name)(thing));
-  const feature = Object.keys(place.features ?? {}).find((id) => answersTo(id, id)(thing));
+  const feature = Object.keys(place.features ?? {}).find((id) => answersTo(id, id, ALIASES[id])(thing));
   const person = personNamed(state, thing);
   const id = item ?? feature;
   if (!id) {
@@ -163,9 +163,9 @@ export function accuse(state, { suspect }) {
   const next = step(state, { accusations: state.accusations + 1 });
   const links = LINKS.filter((clue) => has(state.clues, clue)).length;
   if (id !== CULPRIT) {
-    const cleared = id === 'tomas' && has(state.clues, 'tomas_alibi');
+    const cleared = id === 'tomas' && has(state.clues, 'alibi_confirmed');
     return { state: next, result: { correct: false, text: cleared
-      ? 'Tomas has an alibi you uncovered yourself: Clara saw him in the village while the lamp was dark. Think again.'
+      ? 'Tomas has an alibi you confirmed yourself: Clara’s mother saw him in the village while the lamp was dark. Think again.'
       : `You lay out your case against ${PEOPLE[id].name}, but it does not hold. Nothing you have found puts them at the valve.` } };
   }
   if (!has(state.clues, SABOTAGE)) {
