@@ -185,6 +185,32 @@ export function accuse(state, { suspect }) {
   };
 }
 
+// One nudge toward the next thing worth doing, chosen from what the player has found so far. It points at a place, a
+// thing or a person to ask, and never at the culprit: the narrator answers "who did it?" with this, not a theory.
+const HINTS = [
+  [(s) => !has(s.clues, 'valve_closed') && !has(s.visited, 'lamp_room'), 'Nobody has searched the lamp room at the top of the tower yet.'],
+  [(s) => !has(s.clues, 'valve_closed'), 'The lamp itself may tell you whether it failed or was put out.'],
+  [(s) => !has(s.clues, 'boot_prints'), 'The iron stair at the foot of the tower is worth a closer look.'],
+  [(s) => !has(s.clues, 'sleeping_draught'), 'Agnes slept through a storm, which she never does. Her cottage may hold a reason.'],
+  [(s) => !has(s.clues, 'logbook_torn'), 'The watch logbook in the lamp room should record last night.'],
+  [(s) => has(s.clues, 'logbook_torn') && !has(s.clues, 'tomas_alibi'), 'Tomas might tell a different story about last night if he knew what you found in the logbook.'],
+  [(s) => !has(s.clues, 'boot_match'), 'Somewhere on the point there may be boots to compare with the prints on the stair.'],
+  [(s) => !has(s.inventory, 'gate_key'), 'Tomas keeps the key to the cove gate. He may part with it once he hears about the sand on his stair.'],
+  [(s) => !has(s.clues, 'cove_lantern'), 'The cove below the cliffs hasn’t been searched.'],
+  [(s) => has(s.clues, 'tomas_alibi') && !has(s.clues, 'alibi_confirmed'), 'Agnes may know whether Tomas’s story about the village holds.'],
+];
+
+export function hint(state) {
+  const found = HINTS.find(([applies]) => applies(state));
+  return {
+    state,
+    result: {
+      hint: found ? found[1] : 'You have found what there is to find. Weigh who had the means, the chance and a reason, and accuse when you are sure.',
+      narrator_knows_the_answer: false,
+    },
+  };
+}
+
 export function caseFile(state) {
   return {
     state,

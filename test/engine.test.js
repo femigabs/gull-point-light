@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { accuse, caseFile, go, inspect, look, newGame, take, talk } from '../src/engine.js';
+import { accuse, caseFile, go, hint, inspect, look, newGame, take, talk } from '../src/engine.js';
 import { CLUES } from '../src/world.js';
 
 // Runs actions in order and returns the last state and every result.
@@ -118,4 +118,24 @@ test('an item taken leaves its place and can be inspected anywhere', () => {
 test('a place shows a name only once the player has been there', () => {
   const { result } = look(newGame());
   assert.ok(result.exits.every((exit) => exit.to === 'somewhere you have not been'));
+});
+
+test('a hint points at the next thing to do, and never names the culprit, from the first move to the last', () => {
+  const route = [
+    [go, { direction: 'up' }], [inspect, { thing: 'stairs' }], [talk, { person: 'Tomas', topic: 'the cove gate' }],
+    [go, { direction: 'up' }], [inspect, { thing: 'lamp' }], [inspect, { thing: 'logbook' }], [go, { direction: 'down' }],
+    [talk, { person: 'Tomas', topic: 'last night' }], [go, { direction: 'down' }], [go, { direction: 'cove' }],
+    [inspect, { thing: 'lantern' }], [go, { direction: 'west' }], [go, { direction: 'north' }], [inspect, { thing: 'teacup' }],
+    [talk, { person: 'Agnes', topic: 'Clara' }], [go, { direction: 'west' }], [inspect, { thing: 'boots' }],
+  ];
+  let state = newGame();
+  const hints = [hint(state).result.hint];
+  for (const [action, args] of route) {
+    state = action(state, args).state;
+    hints.push(hint(state).result.hint);
+  }
+  assert.match(hints[0], /lamp room/);
+  assert.match(hints.at(-1), /accuse when you are sure/);
+  assert.ok(hints.every((text) => !/marsh|lionel|brandy|smuggl/i.test(text)), hints.join('\n'));
+  assert.equal(hint(state).result.narrator_knows_the_answer, false);
 });

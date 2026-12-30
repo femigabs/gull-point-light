@@ -2,7 +2,7 @@
 // calls these tools for every action; the tools hold the state, so a clue, a key or the ending reaches the story only
 // when the player earned it.
 
-import { accuse, caseFile, go, inspect, look, take, talk } from './engine.js';
+import { accuse, caseFile, go, hint, inspect, look, take, talk } from './engine.js';
 
 const text = (description) => ({ type: 'string', description });
 const object = (properties) => ({
@@ -48,6 +48,13 @@ export const GAME_TOOLS = [
     inputSchema: object({ suspect: text('The person accused.') }),
   },
   {
+    name: 'hint',
+    title: 'Hint',
+    description: 'A nudge toward the next thing worth doing. Call it whenever the player asks who did it, what you think, for the answer, for help or for a hint. It never names a culprit, and neither do you.',
+    annotations: { readOnlyHint: true },
+    inputSchema: object({}),
+  },
+  {
     name: 'case_file',
     title: 'Case file',
     description: 'The player’s notes: where they are, what they carry, the clues they found and whom they spoke to.',
@@ -63,6 +70,7 @@ const ACTIONS = {
   take,
   talk_to: talk,
   accuse,
+  hint,
   case_file: caseFile,
 };
 

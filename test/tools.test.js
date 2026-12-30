@@ -12,7 +12,7 @@ function memoryStore() {
 
 test('the tools list every action with a schema the model can fill', async () => {
   const names = (await gameToolSource(memoryStore()).listTools()).map((tool) => tool.name);
-  assert.deepEqual(names, ['look_around', 'go', 'inspect', 'take', 'talk_to', 'accuse', 'case_file']);
+  assert.deepEqual(names, ['look_around', 'go', 'inspect', 'take', 'talk_to', 'accuse', 'hint', 'case_file']);
   for (const tool of GAME_TOOLS) {
     assert.equal(tool.inputSchema.type, 'object');
     assert.equal(tool.inputSchema.additionalProperties, false);
