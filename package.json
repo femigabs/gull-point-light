@@ -1,0 +1,13 @@
+{
+  "name": "gull-point-light",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A mystery game in the browser whose narrator and characters run on the player's own AI account, through TensorPass AI Connect.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node scripts/serve.js"
+  },
+  "engines": { "node": ">=20" }
+}

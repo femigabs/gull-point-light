@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  The Gull Point Light: a mystery whose narrator and characters run on the player's own AI account, through
+  TensorPass AI Connect. The game's rules are tools that run in this page (src/tools.js), so the site runs no
+  server and pays nothing per answer.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Gull Point Light: a mystery played with your own AI</title>
+    <meta name="description" content="A detective mystery in your browser. Your own ChatGPT, Claude or Gemini narrates it and plays every character, and the game's rules keep it honest." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M13 6h6l2 22H11z' fill='%23f2c14e'/><path d='M6 6l7 3M26 6l-7 3' stroke='%23f2c14e' stroke-width='2'/></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="kicker">Case <span id="case-number">1</span></p>
+        <h1>The Gull Point Light</h1>
+        <p class="lede">Last night the lighthouse went dark in a storm, and the fishing boat Wren struck the rocks. The crew lived. You have until noon to find out who put the light out.</p>
+      </div>
+      <button id="new-case" type="button">New case</button>
+    </header>
+
+    <main>
+      <section class="story" aria-label="The story">
+        <aiconnect-chat variant="inline" heading="The narrator" credit data-aic-theme="dark"
+          intro="Your own AI narrates. The game decides what you find."
+          placeholder="What do you do?"
+          suggestions='["Look around", "Climb the lighthouse", "Ask who saw the light go out"]'
+          tool-labels='{"look_around": "Looking around", "go": "Walking", "inspect": "Inspecting", "take": "Taking", "talk_to": "Asking", "accuse": "Making the accusation", "case_file": "Reading the case file"}'
+          guards='{"scope": "the mystery game The Gull Point Light, played in this chat"}'></aiconnect-chat>
+      </section>
+
+      <aside class="case-file" aria-label="Case file">
+        <h2>Case file</h2>
+        <p id="solved" class="solved" hidden>Case closed. Well done, detective.</p>
+
+        <h3>You are at</h3>
+        <p id="location" class="location"></p>
+
+        <div class="map" aria-hidden="true">
+          <div data-place="lamp_room" style="grid-area: lamp"><span></span></div>
+          <div data-place="lighthouse_base" style="grid-area: base"><span></span></div>
+          <div data-place="guest_room" style="grid-area: guest"><span></span></div>
+          <div data-place="keepers_cottage" style="grid-area: cottage"><span></span></div>
+          <div data-place="shore_path" style="grid-area: shore"><span></span></div>
+          <div data-place="cove" style="grid-area: cove"><span></span></div>
+        </div>
+
+        <h3>Carrying</h3>
+        <ul id="carrying"></ul>
+
+        <h3>Clues <span id="clue-count" class="count"></span></h3>
+        <ul id="clues" class="clues"></ul>
+
+        <p class="turns">Turns: <span id="turns">0</span></p>
+      </aside>
+    </main>
+
+    <footer>
+      <p>
+        No account here: the story runs on the AI account you connect, through AI Wallet or a sign in, with
+        <a href="https://github.com/tensorpass/aiconnect">TensorPass AI Connect</a>. The rules run in this page and
+        nothing is sent to this site. <a href="https://github.com/femigabs/gull-point-light">Source on GitHub</a>.
+      </p>
+    </footer>
+  </body>
+</html>

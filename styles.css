@@ -1,0 +1,240 @@
+:root {
+  color-scheme: dark;
+  --sea: #0d1620;
+  --night: #121e2b;
+  --fog: #1b2a3a;
+  --line: #2b3e52;
+  --ink: #e8edf2;
+  --muted: #93a4b5;
+  --lamp: #f2c14e;
+}
+
+/* The chat's tokens go on the element itself: its dark theme sets them there, over any value from :root. */
+aiconnect-chat[data-aic-theme] {
+  --aic-accent: var(--lamp);
+  --aic-accent-ink: #1a1405;
+  --aic-surface: var(--night);
+  --aic-ground: var(--sea);
+  --aic-border: var(--line);
+  --aic-ink: var(--ink);
+  --aic-muted: var(--muted);
+  --aic-inline-height: min(720px, calc(100vh - 220px));
+  --aic-font: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 500px at 70% -10%, #23364b 0%, transparent 60%), var(--sea);
+  color: var(--ink);
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+header,
+main,
+footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header {
+  display: flex;
+  gap: 24px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 32px;
+  padding-bottom: 20px;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--lamp);
+  font: 600 13px/1 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 600;
+}
+
+.lede {
+  max-width: 64ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+button {
+  flex: none;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--fog);
+  color: var(--ink);
+  font: 500 14px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--lamp);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 2px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+.case-file {
+  position: sticky;
+  top: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--night);
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.case-file h2 {
+  margin: 0 0 12px;
+  font-family: 'Iowan Old Style', Palatino, Georgia, serif;
+  font-size: 22px;
+}
+
+.case-file h3 {
+  margin: 16px 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.count {
+  color: var(--lamp);
+  letter-spacing: 0;
+}
+
+.location {
+  margin: 0;
+  font-size: 16px;
+}
+
+.case-file ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.45;
+}
+
+.clues li + li {
+  margin-top: 6px;
+}
+
+.clues.flash {
+  animation: flash 1.2s ease-out;
+}
+
+@keyframes flash {
+  from {
+    background: rgb(242 193 78 / 0.25);
+  }
+
+  to {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clues.flash {
+    animation: none;
+  }
+}
+
+.map {
+  display: grid;
+  grid-template-areas:
+    '. . lamp .'
+    'guest cottage base .'
+    '. shore shore cove';
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.map div {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 4px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.map div.seen {
+  border-style: solid;
+  color: var(--ink);
+}
+
+.map div.here {
+  border-color: var(--lamp);
+  box-shadow: 0 0 0 1px var(--lamp), 0 0 18px rgb(242 193 78 / 0.35);
+}
+
+.solved {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgb(242 193 78 / 0.15);
+  color: var(--lamp);
+  font-weight: 600;
+}
+
+.turns {
+  margin: 16px 0 0;
+  color: var(--muted);
+}
+
+footer {
+  padding-top: 28px;
+  padding-bottom: 40px;
+  color: var(--muted);
+  font: 13px/1.5 system-ui, sans-serif;
+}
+
+footer a {
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .case-file {
+    position: static;
+  }
+}
